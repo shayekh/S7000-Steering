@@ -1,4 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -606,7 +607,7 @@ const PROJ = {
     lane:'customer', name:'Customer Portal', health:['ok','Live in production'],
     phase:'Live',
     owners:[['SELISE','Product Manager'],['Client','Business lead']],
-    summary:'Customer Portal is live in production for all users, with additional new features delivered. A dedicated Automation Testing portal, built for the Customer Portal, now tests it on every release and is delivered; Service 7000 will deploy it. B2B Self Registration is on hold and the Order Chat integration is paused (both Service 7000 decisions). In January 2027 Service 7000 decides whether Order Chat goes live.',
+    summary:'Customer Portal is live in production for all users, with additional new features delivered. A dedicated Automation Testing portal, built for the Customer Portal, now tests it on every release and is delivered; Service 7000 is deploying it, with some effort needed, and SELISE assists if needed. The self-registration sync with MongoDB is shared with Service 7000. B2B Self Registration is on hold and the Order Chat integration is paused (both Service 7000 decisions). In January 2027 Service 7000 decides whether Order Chat goes live.',
     objectives:[
       ['Give B2B customers a better experience in one revamped portal','Experience'],
       ['Turn customer data into decisions through the dashboard','Insights'],
@@ -616,7 +617,7 @@ const PROJ = {
     ],
     milestones:[
       ['B2B customers get a better experience in one revamped portal','Achieved','A better experience for B2B customers: dashboard, repair requests, order and device management, settings, user management and a user activity report.','Customer Portal, new features',[['Done','SELISE','Delivered the dashboard, repair requests, order and device management, settings, user management and user activity report to all users. Also fixed order visibility for bundle-assigned users, made the Google address search faster and more reliable (API configuration check pending), and let super admins log in as customer-number accounts.'],['To do','Service 7000','Order Chat is paused for now. In January 2027, decide whether it goes live or not.']]],
-      ['Every release is protected before it reaches customers','In progress','Automated testing protects every release before it reaches customers.','Automation Testing portal',[['Done','SELISE','Delivered the Automation Testing portal, which tests the Customer Portal on every release. A production replica is the best way to test it in a real scenario.'],['To do','Service 7000','Deploy the Automation Testing portal on the Service 7000 side once SELISE delivers it.']]],
+      ['Every release is protected before it reaches customers','In progress','Automated testing protects every release before it reaches customers.','Automation Testing portal',[['Done','SELISE','Delivered the Automation Testing portal, which tests the Customer Portal on every release. A production replica is the best way to test it in a real scenario.'],['In progress','Service 7000','Deploying the Automation Testing portal on the Service 7000 side. There is some effort here; SELISE assists if needed.']]],
       ['A new growth channel: B2B clients register themselves','Upcoming','New B2B clients get started without manual effort.','B2B Self Registration',[['Done','SELISE','Built the invitation email template and solved the blocking dependencies. SELISE has completed its part.'],['To do','Service 7000','On hold: Service 7000 made the decision to pause self-registration. If it restarts, clean the ERP user data, define the trigger events and send the invitation emails from their existing sender setup.']]],
       ['Customers adopt the portal as their everyday tool','Upcoming','Most registered customers use the portal regularly.','Rollout and adoption',[['Done','SELISE','Portal is live, and many registered customers are already active users.'],['To do','SELISE and Service 7000','Drive adoption so that most registered customers use the portal regularly.']]]
     ],
@@ -629,7 +630,8 @@ const PROJ = {
       ['Will be decided in January 2027: whether the Order Chat integration goes live','Service 7000','Open'],
       ['Restart B2B Self Registration when Service 7000 is ready (now on hold)','Service 7000','Open'],
       ['Deliver the Automation Testing portal','SELISE','Done'],
-      ['Deploy the Automation Testing portal','Service 7000','Open']
+      ['Deploy the Automation Testing portal (SELISE assists if needed)','Service 7000','In progress'],
+      ['Share the self-registration sync with MongoDB','SELISE','Done']
     ],
     decisions:[
       ['Add new features during the rollout','Requested by the business; delivered together to avoid a second release','Approved'],
@@ -649,9 +651,9 @@ const PROJ = {
     lane:'akademie', name:'S7000 Akademie', health:['risk','Needs attention'],
     phase:'POC and R&D',
     owners:[['SELISE','Product Manager'],['Client','Business lead']],
-    summary:'S7000 Akademie is a new project for a knowledge base with semantic (RAG) retrieval, a technician chat and sales arguments. Service 7000 shared the data and the LLM API key. SELISE built the Qdrant indices, the SQL-to-vector pipeline and an end-to-end RAG with Azure LLM. SELISE then analysed real hotline and repair data to find similar-case search strategies and tested how to bring the manuals into the LLM. Next: put these findings into the assistant and validate its answers with real searches.',
+    summary:'S7000 Akademie is a new project for a knowledge base with semantic (RAG) retrieval, a technician chat and sales arguments. Service 7000 shared the data and the LLM API key. SELISE built the Qdrant indices, the SQL-to-vector pipeline and an end-to-end RAG with Azure LLM. SELISE then analysed real hotline and repair data, migrated the SQL source and indexed 127,004 RS-Line cases and 451,901 repair orders in the vector database, and tested semantic search on 200 RS-Line questions against real hotline answers. Next: review the evaluation results, refine the search strategy and improve retrieval accuracy.',
     milestones:[
-      ['Technicians get easy access to high-quality support during repair jobs','','A technician chat based on Service 7000 internal expert knowledge.','Technician chat',[['In progress','SELISE','End-to-end RAG with Azure LLM is working: filtered search, reranking, SQL statistics and source-backed answers. Analysed real hotline and repair data for similar-case search and technician questions, tested manual integration with the LLM, shared an updated Figma prototype and presented the grouping and filtering method. Next: implement similar-case search and manual-based retrieval, then validate answers with real searches.'],['To do','Service 7000','Decide on the hosted server, RAG model and embedding model.']]],
+      ['Technicians get easy access to high-quality support during repair jobs','','A technician chat based on Service 7000 internal expert knowledge.','Technician chat',[['In progress','SELISE','End-to-end RAG with Azure LLM is working: filtered search, reranking, SQL statistics and source-backed answers. Analysed real hotline and repair data for similar-case search and technician questions, tested manual integration with the LLM, shared an updated Figma prototype and sorted the grouping and filtering method. Indexed 127,004 RS-Line cases and 451,901 repair orders in the vector database, tested semantic search on 200 RS-Line questions with brand and appliance-type filters, and documented the results against real hotline answers in Excel. Next: review the evaluation, refine the search strategy and improve retrieval accuracy.'],['To do','Service 7000','Decide on the hosted server, RAG model and embedding model.']]],
       ['Technicians are prepared for their next assignment','','An LLM-driven audio briefing system for technicians preparing for their next assignment.','Audio briefing system',[['To do','SELISE','Design the audio briefing system as part of the proof of concept.'],['To do','Service 7000','Share the knowledge the briefings are based on.']]],
       ['Sales gets fast arguments in plain language','','Automated argument support for sales: easy to access, fast and in plain language.','Sales argument support',[['To do','SELISE','Build sales arguments on top of the knowledge base.'],['To do','Service 7000','Share the RS Line knowledge for the arguments.']]],
       ['Work preparation is automated','','Automation of work preparation.','Work preparation automation',[['To do','SELISE','Define how work preparation can be automated using the knowledge base.'],['To do','Service 7000','Describe the current work preparation steps.']]],
@@ -665,7 +667,9 @@ const PROJ = {
       ['Share the final database and the LLM API key','Service 7000','Done'],
       ['Feed the Service Manual data to the RAG and test with and without chunking','SELISE','In progress'],
       ['Share the updated chatbot Figma prototype','SELISE','Done'],
-      ['Implement similar-case search and manual-based retrieval, then validate answers with real searches','SELISE','In progress'],
+      ['Index RS-Line cases and repair orders in the vector database and test semantic search on 200 questions','SELISE','Done'],
+      ['Review the semantic search evaluation, refine the search strategy and improve retrieval accuracy','SELISE','In progress'],
+      ['Share technician feedback on the chatbot Figma prototype','Service 7000','Open'],
       ['Share the full collection of questions (manual questions are not shared yet)','Service 7000','In progress']
     ]
   }
@@ -1000,6 +1004,27 @@ const MINUTES = [
       {t:'Grouping and filtering method', who:'Sufian', st:'Done', notes:['Presented with S7000 the approach of grouping and filtering','How to identify similar appliances','Common questions technicians ask','Whether past service cases contain relevant answers','Whether complete service manuals can answer technical questions','How to route questions to the appropriate data sources']},
       {t:'Chatbot Figma', who:'Shayekh', from:[5,5], st:'Done', notes:['Updated prototype shared with S7000']},
       {t:'Service Manual data', who:'Shayekh', from:[5,6], st:'Open', notes:['Service Manual data feeds the RAG. SELISE will test with and without chunking']},
+      {t:'AOB', who:'Shayekh', notes:[]}
+    ]},
+  { id:124, date:'2026-11-25', title:'SELISE X Service 7000: Weekly sync call 124', prev:123,
+    s7000:['Marco Cathomas','Michael Pfenninger','Yannic Schneiter','Mladen Markovic'],
+    selise:['Ruhul Amin','Abu Sufian','Dipu Mohanto','Shayekh Ebne Mizan'],
+    items:[
+      {t:'Routing Planning Algo', who:'Dipu', from:[123,1], st:'Open', notes:['Almost 90% of the goal is reached. More R&D needed to find more optimization']},
+      {t:'Self-Registration (sync with MongoDB) (Customer Portal)', who:'Dipu', st:'Done', notes:['Shared with S7000 already']},
+      {t:'Test Automation Portal (Customer Portal)', who:'Shayekh', from:[123,0], st:'Open', notes:['S7000 will deploy it. There is some effort here. SELISE will assist if needed']},
+      {t:'AOB', who:'Shayekh', notes:[]}
+    ]},
+  { id:7, date:'2026-11-25', title:'SELISE X Service 7000 (Akademie): Weekly sync call 07', prev:6,
+    s7000:['Marco Cathomas','Michael Pfenninger','Yannic Schneiter','Anna Kutschireiter'],
+    selise:['Ruhul Amin','Abu Sufian','Dipu Mohanto','Shayekh Ebne Mizan'],
+    items:[
+      {t:'Weekly completed task', who:'Shayekh', st:'Done', notes:['Migrated the SQL source and indexed 127,004 RS-Line cases and 451,901 repair orders in the vector database','Tested semantic search on 200 RS-Line questions using brand and appliance-type filters','Evaluated search results against actual hotline answers and documented the findings in Excel']},
+      {t:'Next priority', who:'Shayekh', from:[6,1], st:'Open', notes:['Review semantic search performance and evaluation results','Refine the search strategy based on evaluation findings','Improve retrieval accuracy and validate the results']},
+      {t:'Weekly task update', who:'Michael', st:'Done', notes:['Weekly task is documented on the S7000 slide']},
+      {t:'Grouping and filtering method', who:'Sufian', from:[6,3], st:'Done', notes:['Sorted']},
+      {t:'Chatbot Figma', who:'Shayekh', from:[6,4], st:'Open', notes:['S7000 will share feedback from technicians']},
+      {t:'Service Manual data', who:'Shayekh', from:[6,5], st:'Open', notes:['Service Manual data feeds the RAG. SELISE will test with and without chunking (ongoing)']},
       {t:'AOB', who:'Shayekh', notes:[]}
     ]}
 ];
