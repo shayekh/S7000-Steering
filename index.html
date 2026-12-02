@@ -651,9 +651,9 @@ const PROJ = {
     lane:'akademie', name:'S7000 Akademie', health:['risk','Needs attention'],
     phase:'POC and R&D',
     owners:[['SELISE','Product Manager'],['Client','Business lead']],
-    summary:'S7000 Akademie is a new project for a knowledge base with semantic (RAG) retrieval, a technician chat and sales arguments. Service 7000 shared the data and the LLM API key. SELISE built the Qdrant indices, the SQL-to-vector pipeline and an end-to-end RAG with Azure LLM. SELISE then analysed real hotline and repair data, migrated the SQL source and indexed 127,004 RS-Line cases and 451,901 repair orders in the vector database, and tested semantic search on 200 RS-Line questions against real hotline answers. Next: review the evaluation results, refine the search strategy and improve retrieval accuracy.',
+    summary:'S7000 Akademie is a new project for a knowledge base with semantic (RAG) retrieval, a technician chat and sales arguments. Service 7000 shared the data and the LLM API key. SELISE built the Qdrant indices, the SQL-to-vector pipeline and an end-to-end RAG with Azure LLM. SELISE then analysed real hotline and repair data, migrated the SQL source and indexed 127,004 RS-Line cases and 451,901 repair orders in the vector database, and tested semantic search on 200 RS-Line questions against real hotline answers. SELISE analysed 2,000 hotline questions to define question categories, JEV routing logic and database query rules, proposed section-wise chunking with searchable metadata, and prepared a gold evaluation set of 50 questions (35 real technician questions). The chat must work for technicians and salespeople at the same time. Next: build the evaluation framework for search relevance, and add manual-type filtering and installation chapters to the chunking.',
     milestones:[
-      ['Technicians get easy access to high-quality support during repair jobs','','A technician chat based on Service 7000 internal expert knowledge.','Technician chat',[['In progress','SELISE','End-to-end RAG with Azure LLM is working: filtered search, reranking, SQL statistics and source-backed answers. Analysed real hotline and repair data for similar-case search and technician questions, tested manual integration with the LLM, shared an updated Figma prototype and sorted the grouping and filtering method. Indexed 127,004 RS-Line cases and 451,901 repair orders in the vector database, tested semantic search on 200 RS-Line questions with brand and appliance-type filters, and documented the results against real hotline answers in Excel. Next: review the evaluation, refine the search strategy and improve retrieval accuracy.'],['To do','Service 7000','Decide on the hosted server, RAG model and embedding model.']]],
+      ['Technicians get easy access to high-quality support during repair jobs','','A technician chat based on Service 7000 internal expert knowledge.','Technician chat',[['In progress','SELISE','End-to-end RAG with Azure LLM is working: filtered search, reranking, SQL statistics and source-backed answers. Analysed real hotline and repair data for similar-case search and technician questions, tested manual integration with the LLM, shared an updated Figma prototype and sorted the grouping and filtering method. Indexed 127,004 RS-Line cases and 451,901 repair orders in the vector database, tested semantic search on 200 RS-Line questions with brand and appliance-type filters, and documented the results against real hotline answers in Excel. Analysed 2,000 hotline questions (question categories, JEV routing logic, database query rules), proposed section-wise chunking with searchable metadata and prepared a gold evaluation set of 50 questions. Next: build the evaluation framework for search relevance, and add manual-type filtering and installation chapters to the chunking.'],['To do','Service 7000','Decide on the hosted server, RAG model and embedding model.']]],
       ['Technicians are prepared for their next assignment','','An LLM-driven audio briefing system for technicians preparing for their next assignment.','Audio briefing system',[['To do','SELISE','Design the audio briefing system as part of the proof of concept.'],['To do','Service 7000','Share the knowledge the briefings are based on.']]],
       ['Sales gets fast arguments in plain language','','Automated argument support for sales: easy to access, fast and in plain language.','Sales argument support',[['To do','SELISE','Build sales arguments on top of the knowledge base.'],['To do','Service 7000','Share the RS Line knowledge for the arguments.']]],
       ['Work preparation is automated','','Automation of work preparation.','Work preparation automation',[['To do','SELISE','Define how work preparation can be automated using the knowledge base.'],['To do','Service 7000','Describe the current work preparation steps.']]],
@@ -665,10 +665,13 @@ const PROJ = {
     actions:[
       ['Decide on the hosted server, RAG model and embedding model','Service 7000','Open'],
       ['Share the final database and the LLM API key','Service 7000','Done'],
-      ['Feed the Service Manual data to the RAG and test with and without chunking','SELISE','In progress'],
+      ['Feed the Service Manual data to the RAG and compare chunking strategies (section-wise chunking with searchable metadata proposed)','SELISE','Done'],
       ['Share the updated chatbot Figma prototype','SELISE','Done'],
       ['Index RS-Line cases and repair orders in the vector database and test semantic search on 200 questions','SELISE','Done'],
-      ['Review the semantic search evaluation, refine the search strategy and improve retrieval accuracy','SELISE','In progress'],
+      ['Review the semantic search evaluation and analyse 2,000 hotline questions (categories, JEV routing, query rules)','SELISE','Done'],
+      ['Prepare a gold evaluation set of 50 questions (35 real technician questions)','SELISE','Done'],
+      ['Build the evaluation framework for search relevance','SELISE','In progress'],
+      ['Add manual-type filtering and include installation chapters in the chunking','SELISE','In progress'],
       ['Share technician feedback on the chatbot Figma prototype','Service 7000','Open'],
       ['Share the full collection of questions (manual questions are not shared yet)','Service 7000','In progress']
     ]
@@ -1025,6 +1028,24 @@ const MINUTES = [
       {t:'Grouping and filtering method', who:'Sufian', from:[6,3], st:'Done', notes:['Sorted']},
       {t:'Chatbot Figma', who:'Shayekh', from:[6,4], st:'Open', notes:['S7000 will share feedback from technicians']},
       {t:'Service Manual data', who:'Shayekh', from:[6,5], st:'Open', notes:['Service Manual data feeds the RAG. SELISE will test with and without chunking (ongoing)']},
+      {t:'AOB', who:'Shayekh', notes:[]}
+    ]},
+  { id:125, date:'2026-12-02', title:'SELISE X Service 7000: Weekly sync call 125', prev:124,
+    s7000:['Marco Cathomas','Michael Pfenninger','Yannic Schneiter','Mladen Markovic'],
+    selise:['Ruhul Amin','Abu Sufian','Dipu Mohanto','Shayekh Ebne Mizan'],
+    items:[
+      {t:'Routing Planning Algo', who:'Dipu', from:[124,0], st:'Done', notes:['Handed over to S7000']},
+      {t:'AOB', who:'Shayekh', notes:[]}
+    ]},
+  { id:8, date:'2026-12-02', title:'SELISE X Service 7000 (Akademie): Weekly sync call 08', prev:7,
+    s7000:['Marco Cathomas','Michael Pfenninger','Yannic Schneiter','Anna Kutschireiter'],
+    selise:['Ruhul Amin','Abu Sufian','Dipu Mohanto','Shayekh Ebne Mizan'],
+    items:[
+      {t:'Weekly completed task', who:'Shayekh', st:'Done', notes:['Analysed 2,000 hotline questions and defined question categories, JEV routing logic and database query rules','Compared chunking strategies and proposed section-wise chunking with searchable metadata','Prepared a gold evaluation set of 50 questions, including 35 real technician questions']},
+      {t:'Next priority', who:'Shayekh', from:[7,1], st:'Open', notes:['Build the evaluation framework to assess search relevance','Implement manual-type filtering and include installation chapters in the chunking process']},
+      {t:'Weekly task update', who:'Michael', st:'Done', notes:['Weekly task is documented on the S7000 slide']},
+      {t:'Concurrent users of chats', who:'Shayekh', st:'Open', notes:['SELISE will keep in mind that technicians and salespeople will use the chats']},
+      {t:'Chatbot Figma', who:'Shayekh', from:[7,4], st:'Open', notes:['S7000 will share feedback from technicians']},
       {t:'AOB', who:'Shayekh', notes:[]}
     ]}
 ];

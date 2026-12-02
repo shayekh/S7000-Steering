@@ -128,14 +128,14 @@ tr:last-child td{border-bottom:0}
 
 <script>
 // ---- Content (keep in sync with HEALTH, PROJ and HOME in the Steering Board, index.html) ----
-const ASOF = {date:'25 Nov 2026', week:'Week 48, 2026', calls:'Weekly call 124 and Akademie call 07 (25 Nov)'};
+const ASOF = {date:'2 Dec 2026', week:'Week 49, 2026', calls:'Weekly call 125 and Akademie call 08 (2 Dec)'};
 // [portal, phase: live|dev, health: ok|risk|bad, health label, blockers, where it stands]
 const STATUS = [
   ['Customer Portal','live','ok','On track',2,'Live for all users. Automation Testing portal is delivered; Service 7000 is deploying it, SELISE assists if needed. Self-registration sync with MongoDB shared. B2B Self Registration is on hold and Order Chat is paused (Service 7000 decisions).'],
   ['SAM Portal','live','ok','Fully rolled out',0,'Full rollout done and in good health.'],
   ['Tenant Portal','live','ok','On maintenance',0,'Live and stable.'],
   ['AI Service Automation','live','ok','On maintenance',0,'Live, saving about 25% of service time.'],
-  ['S7000 Akademie','dev','risk','Needs attention',1,'127,004 RS-Line cases and 451,901 repair orders indexed in the vector database. Semantic search tested on 200 questions against real hotline answers. Waiting on the model decisions.']
+  ['S7000 Akademie','dev','risk','Needs attention',1,'127,004 RS-Line cases and 451,901 repair orders indexed in the vector database. 2,000 hotline questions analysed, section-wise chunking proposed and a gold evaluation set of 50 questions prepared. Waiting on the model decisions.']
 ];
 // [decision, why it matters, portal]
 const DECISIONS = [
@@ -149,9 +149,9 @@ const RISKS = [
 // [owner, step]
 const NEXT = [
   ['Service 7000','Deploy the Automation Testing portal (SELISE assists if needed).'],
-  ['SELISE','Akademie: review the semantic search evaluation, refine the search strategy and improve retrieval accuracy.'],
+  ['SELISE','Akademie: build the evaluation framework for search relevance.'],
   ['Service 7000','Akademie: share technician feedback on the chatbot Figma prototype.'],
-  ['SELISE','Akademie: feed the Service Manual data to the RAG and test with and without chunking.'],
+  ['SELISE','Akademie: add manual-type filtering and installation chapters to the chunking.'],
   ['Service 7000','Order Chat: will be decided in January 2027 whether it goes live.']
 ];
 // ------------------------------------------------------------------------------------------------
