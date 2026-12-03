@@ -607,7 +607,7 @@ const PROJ = {
     lane:'customer', name:'Customer Portal', health:['ok','Live in production'],
     phase:'Live',
     owners:[['SELISE','Product Manager'],['Client','Business lead']],
-    summary:'Customer Portal is live in production for all users, with additional new features delivered. A dedicated Automation Testing portal, built for the Customer Portal, now tests it on every release and is delivered; Service 7000 is deploying it, with some effort needed, and SELISE assists if needed. The self-registration sync with MongoDB is shared with Service 7000. B2B Self Registration is on hold and the Order Chat integration is paused (both Service 7000 decisions). In January 2027 Service 7000 decides whether Order Chat goes live.',
+    summary:'Customer Portal is live in production for all users, with additional new features delivered. A dedicated Automation Testing portal, built for the Customer Portal, now tests it on every release and is delivered; Service 7000 is deploying it, with some effort needed, and SELISE assists if needed. Service 7000 implemented the self-registration sync with MongoDB on their end; they will test it and let SELISE know. B2B Self Registration is on hold and the Order Chat integration is paused (both Service 7000 decisions). In January 2027 Service 7000 decides whether Order Chat goes live.',
     objectives:[
       ['Give B2B customers a better experience in one revamped portal','Experience'],
       ['Turn customer data into decisions through the dashboard','Insights'],
@@ -631,7 +631,8 @@ const PROJ = {
       ['Restart B2B Self Registration when Service 7000 is ready (now on hold)','Service 7000','Open'],
       ['Deliver the Automation Testing portal','SELISE','Done'],
       ['Deploy the Automation Testing portal (SELISE assists if needed)','Service 7000','In progress'],
-      ['Share the self-registration sync with MongoDB','SELISE','Done']
+      ['Share the self-registration sync with MongoDB','SELISE','Done'],
+      ['Test the self-registration sync with MongoDB (implemented by Service 7000) and let SELISE know','Service 7000','In progress']
     ],
     decisions:[
       ['Add new features during the rollout','Requested by the business; delivered together to avoid a second release','Approved'],
@@ -651,7 +652,7 @@ const PROJ = {
     lane:'akademie', name:'S7000 Akademie', health:['risk','Needs attention'],
     phase:'POC and R&D',
     owners:[['SELISE','Product Manager'],['Client','Business lead']],
-    summary:'S7000 Akademie is a new project for a knowledge base with semantic (RAG) retrieval, a technician chat and sales arguments. Service 7000 shared the data and the LLM API key. SELISE built the Qdrant indices, the SQL-to-vector pipeline and an end-to-end RAG with Azure LLM. SELISE then analysed real hotline and repair data, migrated the SQL source and indexed 127,004 RS-Line cases and 451,901 repair orders in the vector database, and tested semantic search on 200 RS-Line questions against real hotline answers. SELISE analysed 2,000 hotline questions to define question categories, JEV routing logic and database query rules, proposed section-wise chunking with searchable metadata, and prepared a gold evaluation set of 50 questions (35 real technician questions). The chat must work for technicians and salespeople at the same time. Next: build the evaluation framework for search relevance, and add manual-type filtering and installation chapters to the chunking.',
+    summary:'S7000 Akademie is a new project for a knowledge base with semantic (RAG) retrieval, a technician chat and sales arguments. Service 7000 shared the data and the LLM API key. SELISE built the Qdrant indices, the SQL-to-vector pipeline and an end-to-end RAG with Azure LLM. SELISE then analysed real hotline and repair data, migrated the SQL source and indexed 127,004 RS-Line cases and 451,901 repair orders in the vector database, and tested semantic search on 200 RS-Line questions against real hotline answers. SELISE analysed 2,000 hotline questions to define question categories, JEV routing logic and database query rules, proposed section-wise chunking with searchable metadata, sorted the Service Manual chunking rules (topic-based chunks, keyword index for error codes and part names, appliance type, brand and model tags), and prepared a gold evaluation set of 50 questions (35 real technician questions). The chat must work for technicians and salespeople at the same time. Next: build the evaluation framework for search relevance, and add manual-type filtering and installation chapters to the chunking.',
     milestones:[
       ['Technicians get easy access to high-quality support during repair jobs','','A technician chat based on Service 7000 internal expert knowledge.','Technician chat',[['In progress','SELISE','End-to-end RAG with Azure LLM is working: filtered search, reranking, SQL statistics and source-backed answers. Analysed real hotline and repair data for similar-case search and technician questions, tested manual integration with the LLM, shared an updated Figma prototype and sorted the grouping and filtering method. Indexed 127,004 RS-Line cases and 451,901 repair orders in the vector database, tested semantic search on 200 RS-Line questions with brand and appliance-type filters, and documented the results against real hotline answers in Excel. Analysed 2,000 hotline questions (question categories, JEV routing logic, database query rules), proposed section-wise chunking with searchable metadata and prepared a gold evaluation set of 50 questions. Next: build the evaluation framework for search relevance, and add manual-type filtering and installation chapters to the chunking.'],['To do','Service 7000','Decide on the hosted server, RAG model and embedding model.']]],
       ['Technicians are prepared for their next assignment','','An LLM-driven audio briefing system for technicians preparing for their next assignment.','Audio briefing system',[['To do','SELISE','Design the audio briefing system as part of the proof of concept.'],['To do','Service 7000','Share the knowledge the briefings are based on.']]],
@@ -666,6 +667,7 @@ const PROJ = {
       ['Decide on the hosted server, RAG model and embedding model','Service 7000','Open'],
       ['Share the final database and the LLM API key','Service 7000','Done'],
       ['Feed the Service Manual data to the RAG and compare chunking strategies (section-wise chunking with searchable metadata proposed)','SELISE','Done'],
+      ['Sort the Service Manual chunking rules','SELISE','Done'],
       ['Share the updated chatbot Figma prototype','SELISE','Done'],
       ['Index RS-Line cases and repair orders in the vector database and test semantic search on 200 questions','SELISE','Done'],
       ['Review the semantic search evaluation and analyse 2,000 hotline questions (categories, JEV routing, query rules)','SELISE','Done'],
@@ -1035,6 +1037,7 @@ const MINUTES = [
     selise:['Ruhul Amin','Abu Sufian','Dipu Mohanto','Shayekh Ebne Mizan'],
     items:[
       {t:'Routing Planning Algo', who:'Dipu', from:[124,0], st:'Done', notes:['Handed over to S7000']},
+      {t:'Self-Registration (sync with MongoDB) (Customer Portal)', who:'Shayekh', from:[124,1], st:'Open', notes:['S7000 implemented it on their end. They will test and let SELISE know']},
       {t:'AOB', who:'Shayekh', notes:[]}
     ]},
   { id:8, date:'2026-12-02', title:'SELISE X Service 7000 (Akademie): Weekly sync call 08', prev:7,
@@ -1046,6 +1049,7 @@ const MINUTES = [
       {t:'Weekly task update', who:'Michael', st:'Done', notes:['Weekly task is documented on the S7000 slide']},
       {t:'Concurrent users of chats', who:'Shayekh', st:'Open', notes:['SELISE will keep in mind that technicians and salespeople will use the chats']},
       {t:'Chatbot Figma', who:'Shayekh', from:[7,4], st:'Open', notes:['S7000 will share feedback from technicians']},
+      {t:'Service Manual data', who:'Sufian', from:[7,5], st:'Done', notes:['Sorted. The rules are:','Manuals are split into topic-based chunks using existing sections or LLM-generated sections','Error codes, part names and technical terms are indexed for direct keyword searches','Each chunk is tagged with appliance type, brand and model to ensure consistent filtering across manuals and past cases']},
       {t:'AOB', who:'Shayekh', notes:[]}
     ]}
 ];
