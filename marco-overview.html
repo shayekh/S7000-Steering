@@ -128,14 +128,14 @@ tr:last-child td{border-bottom:0}
 
 <script>
 // ---- Content (keep in sync with HEALTH, PROJ and HOME in the Steering Board, index.html) ----
-const ASOF = {date:'9 Dec 2026', week:'Week 50, 2026', calls:'Weekly call 126 and Akademie call 09 (9 Dec)'};
+const ASOF = {date:'17 Dec 2026', week:'Week 51, 2026', calls:'Weekly call 126 (9 Dec) and Akademie call 10 (17 Dec)'};
 // [portal, phase: live|dev, health: ok|risk|bad, health label, blockers, where it stands]
 const STATUS = [
   ['Customer Portal','live','ok','On track',2,'Live for all users. Automation Testing portal is delivered; Service 7000 is deploying it, SELISE assists if needed. Service 7000 requested new enhancements to the self-registration sync with MongoDB; SELISE has shared them. B2B Self Registration is on hold and Order Chat is paused (Service 7000 decisions).'],
   ['SAM Portal','live','ok','Fully rolled out',0,'Full rollout done and in good health.'],
   ['Tenant Portal','live','ok','On maintenance',0,'Live and stable.'],
   ['AI Service Automation','live','ok','On maintenance',0,'Live, saving about 25% of service time.'],
-  ['S7000 Akademie','dev','risk','Needs attention',1,'127,004 RS-Line cases and 451,901 repair orders indexed in the vector database. SELISE is implementing the agreed chat pipeline changes with a local Qwen3-4B router, prepared a new VM for vector database ingestion and connected it to Azure Llama 4 Maverick and the SAM SQL server. Service 7000 liked the chatbot Figma; SELISE is working on the feedback. Waiting on the model decisions.']
+  ['S7000 Akademie','dev','risk','Needs attention',1,'Deployed on the VM with Llama 4 Maverick as the LLM. Historical data (2015 to 2026) migrated into Qdrant: about 136,000 RS-Line and 658,000 service order points. Retrieval evaluation on Gold Set v2 is stable (within 0.03 of 9 Dec); hybrid search ranks better than semantic search. The updated chatbot Figma is waiting for Service 7000 review. Waiting on the model decisions.']
 ];
 // [decision, why it matters, portal]
 const DECISIONS = [
@@ -149,10 +149,9 @@ const RISKS = [
 // [owner, step]
 const NEXT = [
   ['Service 7000','Deploy the Automation Testing portal (SELISE assists if needed).'],
-  ['SELISE','Akademie: finalise the chat pipeline changes and ingest the data into the vector database.'],
-  ['SELISE','Akademie: resolve the SQL authentication issue with the SQL administrator.'],
-  ['SELISE','Akademie: evaluate LLM models to choose the best one for production.'],
-  ['SELISE','Akademie: work on the Service 7000 feedback on the chatbot Figma.'],
+  ['SELISE','Akademie: load test with 1, 10, 20 and 50 concurrent requests, then find the performance bottlenecks.'],
+  ['SELISE','Akademie: evaluate 5 proprietary LLM models to choose the best one for production.'],
+  ['Service 7000','Akademie: review the updated chatbot Figma.'],
   ['Service 7000','Order Chat: will be decided in January 2027 whether it goes live.']
 ];
 // ------------------------------------------------------------------------------------------------
