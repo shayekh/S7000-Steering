@@ -128,19 +128,19 @@ tr:last-child td{border-bottom:0}
 
 <script>
 // ---- Content (keep in sync with HEALTH, PROJ and HOME in the Steering Board, index.html) ----
-const ASOF = {date:'17 Dec 2026', week:'Week 51, 2026', calls:'Weekly call 126 (9 Dec) and Akademie call 10 (17 Dec)'};
+const ASOF = {date:'23 Dec 2026', week:'Week 52, 2026', calls:'Weekly call 127 and Akademie call 11 (both 23 Dec)'};
 // [portal, phase: live|dev, health: ok|risk|bad, health label, blockers, where it stands]
 const STATUS = [
   ['Customer Portal','live','ok','On track',2,'Live for all users. Automation Testing portal is delivered; Service 7000 is deploying it, SELISE assists if needed. Service 7000 requested new enhancements to the self-registration sync with MongoDB; SELISE has shared them. B2B Self Registration is on hold and Order Chat is paused (Service 7000 decisions).'],
   ['SAM Portal','live','ok','Fully rolled out',0,'Full rollout done and in good health.'],
   ['Tenant Portal','live','ok','On maintenance',0,'Live and stable.'],
   ['AI Service Automation','live','ok','On maintenance',0,'Live, saving about 25% of service time.'],
-  ['S7000 Akademie','dev','risk','Needs attention',1,'Deployed on the VM with Llama 4 Maverick as the LLM. Historical data (2015 to 2026) migrated into Qdrant: about 136,000 RS-Line and 658,000 service order points. Retrieval evaluation on Gold Set v2 is stable (within 0.03 of 9 Dec); hybrid search ranks better than semantic search. The updated chatbot Figma is waiting for Service 7000 review. Waiting on the model decisions.']
+  ['S7000 Akademie','dev','risk','Needs attention',1,'Deployed on the VM with Llama 4 Maverick as the LLM. Historical data (2015 to 2026) migrated into Qdrant: about 136,000 RS-Line and 658,000 service order points. Retrieval evaluation on Gold Set v2 is stable (within 0.03 of 9 Dec); hybrid search ranks better than semantic search. SELISE evaluated 5 proprietary LLM models on pricing and a RAG benchmark, and Service 7000 decided not to host the LLM locally. The real implementation of the software is starting. The updated chatbot Figma is waiting for Service 7000 review. Waiting on the RAG and embedding model decision.']
 ];
 // [decision, why it matters, portal]
 const DECISIONS = [
   ['Will be decided in January 2027: whether Order Chat goes live','It is paused for now.','Customer Portal'],
-  ['Choose the hosted server, RAG model and embedding model','Needed before the knowledge base and technician chat can be built.','S7000 Akademie']
+  ['Choose the RAG model and embedding model','Needed before the knowledge base and technician chat can be built.','S7000 Akademie']
 ];
 // [risk, impact, severity: High|Medium|Low]
 const RISKS = [
@@ -148,9 +148,12 @@ const RISKS = [
 ];
 // [owner, step]
 const NEXT = [
+  ['SELISE','Security: all critical findings are fixed and deployed. Next, work on the penetration test Service 7000 requested for the other portals.'],
+  ['SELISE','Security: update the .NET version gradually (agreed with Service 7000).'],
   ['Service 7000','Deploy the Automation Testing portal (SELISE assists if needed).'],
   ['SELISE','Akademie: load test with 1, 10, 20 and 50 concurrent requests, then find the performance bottlenecks.'],
-  ['SELISE','Akademie: evaluate 5 proprietary LLM models to choose the best one for production.'],
+  ['SELISE','Akademie: start the real implementation of the software.'],
+  ['Service 7000','Akademie: implement the file share for the service manuals.'],
   ['Service 7000','Akademie: review the updated chatbot Figma.'],
   ['Service 7000','Order Chat: will be decided in January 2027 whether it goes live.']
 ];
